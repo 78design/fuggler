@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuggler 怪兽图鉴 | 粉丝收藏目录</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">FUGGLER</h1>
+        <p class="tagline">怪兽图鉴 · 粉丝收藏目录</p>
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-number" id="totalCount">--</div>
+            <div class="stat-label">收录款数</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="seriesCount">--</div>
+            <div class="stat-label">系列数量</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="discontinuedCount">--</div>
+            <div class="stat-label">绝版款</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜索品名、货号、系列...">
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">系列</span>
+          <div class="filter-tags" id="seriesFilters"></div>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">款式</span>
+          <div class="filter-tags" id="styleFilters"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">状态</span>
+          <div class="filter-tags" id="statusFilters"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="products-header">
+      <div class="products-title">
+        <span>全部产品</span>
+        <span class="products-count" id="productCount">加载中...</span>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">正在加载怪兽图鉴...</div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="load-more-wrap">
+      <button class="load-more-btn" id="loadMoreBtn" style="display:none;">加载更多</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-text">
+        <span class="footer-brand">Fuggler 怪兽图鉴</span> · 粉丝自发整理 · 数据实时同步
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/teable-api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
