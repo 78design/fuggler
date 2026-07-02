@@ -164,6 +164,22 @@ body {
   align-items: center;
 }
 
+#seriesFilterRow {
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-color);
+  margin-top: 4px;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+#seriesFilterRow.active {
+  opacity: 1;
+}
+
+#seriesFilterRow .filter-label {
+  color: var(--accent-teal);
+}
+
 .filter-group {
   display: flex;
   align-items: center;

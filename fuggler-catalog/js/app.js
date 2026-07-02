@@ -16,6 +16,7 @@ class FugglerCatalog {
     this.seriesList = [];
     this.styleList = [];
     this.statusList = [];
+    this.styleSeriesMap = {};
 
     this.init();
   }
@@ -78,32 +79,69 @@ class FugglerCatalog {
     this.seriesList = this.api.extractSeries(this.allRecords);
     this.styleList = this.api.extractStyles(this.allRecords);
     this.statusList = this.api.extractStatuses(this.allRecords);
+    this.buildStyleSeriesMap();
+  }
+
+  buildStyleSeriesMap() {
+    const map = {};
+    this.allRecords.forEach(r => {
+      const style = r.fields?.['款式'];
+      const series = r.fields?.['系列'];
+      if (!style) return;
+      if (!map[style]) map[style] = new Set();
+      if (series) map[style].add(series);
+    });
+    this.styleSeriesMap = {};
+    Object.keys(map).forEach(style => {
+      this.styleSeriesMap[style] = Array.from(map[style]).sort();
+    });
+  }
+
+  getAvailableSeries() {
+    if (this.activeFilters.style && this.styleSeriesMap[this.activeFilters.style]) {
+      return this.styleSeriesMap[this.activeFilters.style];
+    }
+    return this.seriesList;
   }
 
   renderFilterTags() {
-    const seriesContainer = document.getElementById('seriesFilters');
     const styleContainer = document.getElementById('styleFilters');
+    const seriesContainer = document.getElementById('seriesFilters');
     const statusContainer = document.getElementById('statusFilters');
 
-    if (seriesContainer) {
-      seriesContainer.innerHTML = this.renderTag('全部系列', null, 'series');
-      this.seriesList.forEach(s => {
-        seriesContainer.innerHTML += this.renderTag(s, s, 'series');
+    if (styleContainer) {
+      let html = this.renderTag('全部款式', null, 'style');
+      this.styleList.forEach(s => {
+        const count = this.styleSeriesMap[s] ? this.styleSeriesMap[s].length : 0;
+        html += this.renderTag(`${s}`, s, 'style');
       });
+      styleContainer.innerHTML = html;
     }
 
-    if (styleContainer) {
-      styleContainer.innerHTML = this.renderTag('全部款式', null, 'style');
-      this.styleList.forEach(s => {
-        styleContainer.innerHTML += this.renderTag(s, s, 'style');
+    if (seriesContainer) {
+      const availableSeries = this.getAvailableSeries();
+      let html = this.renderTag('全部系列', null, 'series');
+      availableSeries.forEach(s => {
+        html += this.renderTag(s, s, 'series');
       });
+      seriesContainer.innerHTML = html;
+
+      const seriesRow = document.getElementById('seriesFilterRow');
+      if (seriesRow) {
+        if (this.activeFilters.style) {
+          seriesRow.classList.add('active');
+        } else {
+          seriesRow.classList.remove('active');
+        }
+      }
     }
 
     if (statusContainer) {
-      statusContainer.innerHTML = this.renderTag('全部状态', null, 'status');
+      let html = this.renderTag('全部状态', null, 'status');
       this.statusList.forEach(s => {
-        statusContainer.innerHTML += this.renderTag(s, s, 'status');
+        html += this.renderTag(s, s, 'status');
       });
+      statusContainer.innerHTML = html;
     }
 
     document.querySelectorAll('.filter-tag').forEach(tag => {
@@ -121,7 +159,12 @@ class FugglerCatalog {
   }
 
   setFilter(type, value) {
-    this.activeFilters[type] = value;
+    if (type === 'style') {
+      this.activeFilters.style = value;
+      this.activeFilters.series = null;
+    } else {
+      this.activeFilters[type] = value;
+    }
     this.renderFilterTags();
     this.applyFilters();
   }
